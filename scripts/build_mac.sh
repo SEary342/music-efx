@@ -16,7 +16,12 @@ osacompile -o "$APP_DIR" \
   -e 'set execPath to (POSIX path of (path to me)) & "Contents/Resources/music-efx"' \
   -e 'tell application "Terminal"' \
   -e 'activate' \
-  -e 'do script quoted form of execPath' \
+  -e 'set targetTab to do script quoted form of execPath' \
+  -e 'set targetWindow to first window whose tabs contains targetTab' \
+  -e 'repeat while busy of targetTab' \
+  -e 'delay 1' \
+  -e 'end repeat' \
+  -e 'close targetWindow' \
   -e 'end tell'
 
 # 2. Copy the PyInstaller executable inside the bundle

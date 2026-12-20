@@ -98,6 +98,20 @@ def test_stop_button_stops_player(app):
 
 
 # ----------------------------
+# shutdown
+# ----------------------------
+
+
+def test_unmount_stops_player(app):
+    app = make_app(app)
+
+    with patch.object(app.playlist.player, "stop") as stop:
+        app.on_unmount()
+
+    stop.assert_called_once()
+
+
+# ----------------------------
 # next button
 # ----------------------------
 

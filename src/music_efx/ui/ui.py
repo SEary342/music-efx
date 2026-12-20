@@ -65,6 +65,10 @@ class MusicEFX(App):
         # Start a periodic timer to update the UI (especially button states)
         self._poll_timer = self.set_interval(0.5, self._update_ui)
 
+    def on_unmount(self) -> None:
+        """Stop playback when the app shuts down."""
+        self.playlist.player.stop()
+
     def on_tree_node_selected(self, event: Tree.NodeSelected) -> None:
         """Handle folder or file selection in the tree."""
         if not event.node.data:
